@@ -1,0 +1,32 @@
+{
+  "name": "moondo-20261214-room-32",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "newcrystal.gltr-ous.us/*",
+      "zone_name": "gltr-ous.us"
+    }
+  ],
+  "assets": {
+    "directory": "..",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "newsroom-room32",
+      "database_id": "4f610324-902c-4add-a3f0-877b471e28de"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "newsroom-room32-media"
+    }
+  ]
+}

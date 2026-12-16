@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>동네일보 뉴스룸</title>
+  <style>
+    @font-face {
+      font-family:PyeojinGothic;
+      src:url("/fonts/PyeojinGothic-Regular.woff2") format("woff2");
+      font-weight:400;
+      font-style:normal;
+      font-display:swap;
+    }
+    @font-face {
+      font-family:PyeojinGothic;
+      src:url("/fonts/PyeojinGothic-Bold.woff2") format("woff2");
+      font-weight:700;
+      font-style:normal;
+      font-display:swap;
+    }
+    :root {
+      color-scheme:dark;
+      --paper:#0b0d10;
+      --ink:#f3f5f7;
+      --muted:#aeb6c1;
+      --line:#333a45;
+      --accent:#a9e9f5;
+      --surface:#131820;
+      --sans:PyeojinGothic,"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.65 var(--sans); }
+    a { color:inherit; text-underline-offset:.24em; overflow-wrap:anywhere; }
+    a:hover { color:var(--accent); }
+    :focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+    [id] { scroll-margin-top:1.15rem; }
+    .wrap { width:min(90rem,calc(100% - 6rem)); margin-inline:auto; }
+    .masthead { padding-top:.75rem; }
+    .mastline { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .mastline p { color:var(--muted); font-size:.78rem; margin:.45rem 0; }
+    .mastline h1 { font:700 clamp(1.45rem,2.6vw,2.2rem)/1 var(--sans); letter-spacing:-.06em; margin:.5rem 0; }
+    .nav { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem clamp(.85rem,2.7vw,2.5rem); border-block:1px solid var(--line); }
+    .nav a,.nav button { padding:.68rem 0; text-decoration:none; font-size:.86rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+    .nav a:hover,.nav button:hover,.nav button[aria-expanded="true"],.nav a[aria-current="page"] { color:var(--ink); box-shadow:inset 0 -2px var(--accent); }
+    .nav button { font-family:inherit; background:transparent; border:0; cursor:pointer; }
+    .nav button::after { content:"⌄"; margin-left:.32em; }
+    #category-menu { position:fixed; inset:auto; margin:0; left:var(--menu-x); top:var(--menu-y);
+      width:min(25rem,calc(100vw - 24px)); max-height:var(--menu-height); overflow:auto;
+      background:var(--surface); color:var(--ink); border:1px solid var(--line);
+      border-radius:.5rem; padding:.7rem .9rem; box-shadow:0 12px 35px #0009; }
+    #category-menu h2 { margin:0 0 .35rem; font-size:.96rem; }
+    #category-menu h3 { margin:.55rem 0 0; font-size:.87rem; }
+    #category-menu ul { list-style:none; padding:0; margin:0; }
+    #category-menu li { margin:0; border-top:1px solid var(--line); }
+    #category-menu li > a { display:block; padding:.45rem 0; text-decoration:none; }
+    #category-menu .menu-all { display:block; border-top:1px solid var(--line); padding-top:.5rem; margin-top:.4rem; color:var(--accent); }
+    #source-panel { min-height:45dvh; }
+    #source-panel[data-group] #groups > section:not([hidden]) > h2 { display:none; }
+    main { padding:1.55rem 0 4rem; }
+    .cover { display:grid; grid-template-columns:1fr; border-bottom:1px solid var(--line); margin:0 0 2.5rem; }
+    .cover[hidden] { display:none; }
+    .cover-copy { grid-row:1; display:grid; grid-template-columns:minmax(0,1.8fr) minmax(16rem,1fr); grid-template-rows:auto 1fr auto; column-gap:clamp(1rem,5vw,5rem); padding:clamp(.5rem,2vw,1.8rem) 0 1.65rem; }
+    .category { grid-column:1/-1; color:var(--accent); font-size:.8rem; font-weight:700; margin:0 0 .5rem; }
+    .cover h2 { grid-row:2/4; align-self:end; font:700 clamp(2rem,4.9vw,5.4rem)/1.04 var(--sans); letter-spacing:-.07em; margin:0; word-break:keep-all; overflow-wrap:anywhere; }
+    .cover-intro { align-self:end; color:var(--muted); font-size:.92rem; margin:0 0 1rem; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+    .cover .jump { justify-self:start; align-self:start; margin:0; padding:.55rem .92rem; text-decoration:none; color:#0b1015; background:var(--accent); }
+    .cover .jump:hover { background:#e1faff; }
+    .cover figure { margin:0; min-width:0; }
+    .cover img { display:block; width:100%; height:clamp(15rem,34vw,33rem); object-fit:cover; object-position:center 54%; filter:saturate(.56) brightness(.82); }
+    .cover figcaption { font-size:.75rem; color:var(--muted); padding:.45rem 0 .65rem; }
+    .section-title,#groups h2 { border-top:1px solid var(--line); padding-top:.7rem; margin:0 0 .5rem; font:700 clamp(1.35rem,2.5vw,1.9rem)/1.3 var(--sans); letter-spacing:-.04em; }
+    #groups h2 { margin-top:1.7rem; }
+    .editorial-columns { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:2.5rem; margin:2.2rem 0; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+    .grid article { background:var(--surface); padding:1rem; border:1px solid var(--line); }
+    .draft-row,#planning > details { border-bottom:1px solid var(--line); padding:.85rem 0; min-width:0; }
+    h3 { font-weight:700; font-size:1rem; margin:0; }
+    h3 a { text-decoration:none; }
+    p { margin:.55rem 0; }
+    ul { margin:.5rem 0; padding-left:1.1rem; }
+    li { margin:.4rem 0; }
+    li small { display:block; }
+    #new > ul,.grid article > ul { padding-left:0; list-style:none; }
+    .meta,.empty,small { color:var(--muted); font-size:.83rem; }
+    .failure { color:#ffb3a4; font-size:.87rem; }
+    p[role="status"]:empty { display:none; }
+    summary { cursor:pointer; }
+    .drafts summary { font-weight:700; }
+    #planning > details > summary { font-size:1.18rem; }
+    .draft-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.7rem; align-items:start; }
+    .draft-actions { display:flex; align-items:center; gap:.4rem; flex-wrap:wrap; }
+    .draft-body { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:.85rem; }
+    .draft-link { display:inline-block; margin-top:.6rem; }
+    .plan { font:400 .79rem/1.4 var(--sans); background:transparent; color:var(--accent); border:1px solid currentColor; padding:.46rem .7rem; cursor:pointer; }
+    .plan:hover { background:var(--surface); }
+    .plan:disabled { cursor:wait; color:var(--muted); }
+    .feature { max-width:46rem; margin:1.1rem auto; font-size:1.05rem; line-height:1.88; }
+    .feature p { margin:1rem 0; }
+    .feature h3 { font:700 1.27rem/1.55 var(--sans); margin:1.8rem 0 .5rem; }
+    .feature figure { margin:1.4rem 0; }
+    .feature img { display:block; width:100%; height:auto; }
+    .feature figcaption,.citation { color:var(--muted); font-size:.82rem; }
+    .citation { display:flex; gap:.4rem .75rem; flex-wrap:wrap; }
+    .jump { display:inline-block; margin-left:.35rem; color:var(--accent); font-size:.85rem; }
+    footer { border-top:1px solid var(--line); padding:1rem 0 2rem; color:var(--muted); font-size:.8rem; }
+    @media (max-width:850px) {
+      .wrap { width:calc(100% - 2.5rem); }
+      .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .editorial-columns { gap:1.25rem; }
+      .cover-copy { column-gap:1.1rem; }
+    }
+    @media (max-width:620px) {
+      .wrap { width:calc(100% - 2rem); }
+      .mastline { align-items:start; flex-direction:column; gap:0; }
+      .mastline p { margin:.15rem 0 .45rem; }
+      .nav { column-gap:.95rem; }
+      .nav a,.nav button { padding:.42rem 0; }
+      .cover-copy,.editorial-columns,.grid,.draft-row { grid-template-columns:1fr; }
+      .cover-copy { display:block; padding:0 0 1rem; }
+      .cover h2 { margin-bottom:.7rem; }
+      .cover img { height:auto; aspect-ratio:16/10; }
+      .feature { font-size:1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead wrap" id="top">
+    <div class="mastline">
+      <h1>동네일보</h1>
+      <p id="next">다음 확인 시각을 불러오는 중입니다.</p>
+    </div>
+    <nav class="nav" aria-label="뉴스룸 메뉴">
+      <a href="#top">홈</a>
+      <a href="/cardnews/">카드뉴스</a>
+      <a href="/admin">관리자</a>
+      <button type="button" data-category="features" aria-controls="category-menu" aria-expanded="false">기획기사</button>
+      <button type="button" data-category="drafts-heading" aria-controls="category-menu" aria-expanded="false">기사 초안</button>
+      <button type="button" data-category="new-heading" aria-controls="category-menu" aria-expanded="false">새 글</button>
+      <button type="button" data-category="source-panel" aria-controls="category-menu" aria-expanded="false">취재 기록</button>
+      <button type="button" data-category="social" aria-controls="category-menu" aria-expanded="false">소셜·블로그</button>
+      <button type="button" data-category="press" aria-controls="category-menu" aria-expanded="false">보도자료·공시</button>
+    </nav>
+    <div id="category-menu" popover="auto" aria-labelledby="category-menu-title">
+      <h2 id="category-menu-title"></h2>
+      <div id="category-menu-list"></div>
+      <a class="menu-all" id="category-menu-all">전체 목록 보기 →</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="error" class="failure" role="status"></p>
+    <div id="home-panel">
+    <section class="cover" id="cover" hidden aria-label="대표 기획기사"></section>
+    <section id="features" aria-labelledby="features-heading">
+      <h2 class="section-title" id="features-heading">기획기사</h2>
+      <p id="planning-error" class="failure" role="status"></p>
+      <div id="planning" class="drafts"></div>
+    </section>
+    <div class="editorial-columns">
+      <section aria-labelledby="drafts-heading">
+        <h2 class="section-title" id="drafts-heading">기사 초안</h2>
+        <p id="draft-error" class="failure" role="status"></p>
+        <div id="drafts" class="drafts"></div>
+      </section>
+      <section aria-labelledby="new-heading">
+        <h2 class="section-title" id="new-heading">새 글</h2>
+        <div id="new"></div>
+      </section>
+    </div>
+    </div>
+    <section id="source-panel" aria-labelledby="sources-heading" hidden>
+      <h2 class="section-title" id="sources-heading">취재 기록</h2>
+      <p id="last" class="meta"></p>
+      <div id="groups"></div>
+    </section>
+  </main>
+  <footer class="wrap">서버 실행 중 매일 09:00–21:00 정각에 출처 확인 · 한국 시간</footer>
+  <script defer src="/planning.js"></script>
+  <script>
+    const format = new Intl.DateTimeFormat('ko-KR', {
+      timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short'
+    });
+
+    function date(value) {
+      if (!value) return '기록 없음';
+      return value.length === 10 ? value : format.format(new Date(value)) + ' (한국 시간)';
+    }
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function link(label, url) {
+      const anchor = element('a', label);
+      if (typeof url === 'string' && url.startsWith('https://')) anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      return anchor;
+    }
+
+    function list(items) {
+      const ul = element('ul');
+      for (const item of items) {
+        const li = element('li');
+        li.append(link(item.title, item.url),
+          element('small', [item.source, date(item.published)].filter(Boolean).join(' · ')));
+        const feature = window.findFeature?.(item.url);
+        if (feature) li.append(window.featureLink(feature.id, '기획기사'));
+        ul.append(li);
+      }
+      return ul;
+    }
+
+    function sourceCard(name, source) {
+      const card = element('article');
+      const heading = element('h3');
+      heading.append(link(name, source.url));
+      card.append(heading);
+      if (source.error) card.append(element('p', '확인 실패 · ' + source.error, 'failure'));
+      if (source.checkedAt) card.append(element('p', '최근 확인 ' + date(source.checkedAt), 'meta'));
+      if (source.centralCheckedAt) {
+        card.append(element('p', '중앙 수집 확인 ' + date(source.centralCheckedAt), 'meta'));
+      }
+      if (source.items && source.items.length) {
+        const details = element('details');
+        details.append(element('summary', '마지막 성공 목록 ' + source.items.length + '건'),
+          list(source.items));
+        card.append(list(source.items.slice(0, 1)), details);
+      } else {
+        card.append(element('p', '보관된 목록이 없습니다.', 'empty'));
+      }
+      return card;
+    }
+
+    const sourceGroups = new Map([['#source-panel', 'all'], ['#social', '소셜·블로그'], ['#press', '보도자료·공시']]);
+
+    function showPage() {
+      const group = sourceGroups.get(location.hash);
+      const current = Boolean(group);
+      const sourcePanel = document.getElementById('source-panel');
+      document.getElementById('home-panel').hidden = Boolean(current);
+      sourcePanel.hidden = !current;
+      document.getElementById('sources-heading').textContent =
+        current && group !== 'all' ? group : '취재 기록';
+      sourcePanel.toggleAttribute('data-group', Boolean(group && group !== 'all'));
+      for (const section of document.querySelectorAll('#groups > section')) {
+        section.hidden = Boolean(group && group !== 'all' && section.dataset.group !== group);
+      }
+      for (const tab of document.querySelectorAll('.nav a')) {
+        if (!location.hash || location.hash === '#top') {
+          tab.setAttribute('aria-current', 'page');
+        } else {
+          tab.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', showPage);
+    showPage();
+
+    let newsroomState;
+    let currentDrafts;
+    let lastRendered = '';
+    async function refresh() {
+      const error = document.getElementById('error');
+      try {
+        const response = await fetch('/api/status');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const state = await response.json();
+        newsroomState = state;
+        document.getElementById('next').textContent = '다음 확인 ' + date(state.nextCheck);
+        document.getElementById('last').textContent = '마지막 확인 ' + date(state.checkedAt);
+        error.textContent = '';
+        const signature = JSON.stringify([state.checkedAt, window.planningVersion]);
+        if (signature === lastRendered) return;
+        lastRendered = signature;
+        document.getElementById('new').replaceChildren(state.newItems.length
+          ? list(state.newItems) : element('p', '기록된 새 글이 없습니다.', 'empty'));
+        const sections = state.groups.map(group => {
+          const section = element('section');
+          section.dataset.group = group;
+          const grid = element('div', '', 'grid');
+          for (const [name, source] of Object.entries(state.sources)) {
+            if (source.group === group) grid.append(sourceCard(name, source));
+          }
+          section.append(element('h2', group), grid);
+          return section;
+        });
+        document.getElementById('groups').replaceChildren(...sections);
+        showPage();
+      } catch {
+        error.textContent = '취재 결과를 불러오지 못했습니다. 잠시 뒤 다시 시도합니다.';
+      }
+    }
+
+    let draftSignature = null;
+
+    async function refreshDrafts() {
+      const status = document.getElementById('draft-error');
+      const container = document.getElementById('drafts');
+      try {
+        const response = await fetch('/api/drafts');
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const drafts = await response.json();
+        currentDrafts = drafts;
+        status.textContent = '';
+        const signature = JSON.stringify([drafts, window.planningVersion]);
+        if (signature === draftSignature) return;
+        draftSignature = signature;
+        const expanded = new Set(Array.from(container.querySelectorAll('details[open]'),
+          node => node.dataset.id));
+        const cards = drafts.map(draft => {
+          const details = element('details');
+          details.dataset.id = draft.id;
+          details.id = 'draft-' + draft.id;
+          details.open = expanded.has(draft.id);
+          const body = draft.body.split('\n').slice(1).filter(line =>
+            !line.startsWith('[원문 링크](')).join('\n').trim();
+          const original = link('원문 링크', draft.url);
+          original.className = 'draft-link';
+          details.append(element('summary', (draft.practice ? '[연습] ' : '') + draft.title),
+            element('div', body.replace(/^## /gm, ''), 'draft-body'), original);
+          const card = element('div', '', 'draft-row');
+          card.append(details);
+          if (window.planActions) card.append(window.planActions(draft));
+          return card;
+        });
+        container.replaceChildren(...(cards.length ? cards
+          : [element('p', '작성된 기사 초안이 없습니다.', 'empty')]));
+      } catch {
+        status.textContent = '기사 초안 목록을 불러오지 못했습니다.';
+      }
+    }
+
+    const menu = document.getElementById('category-menu');
+    const menuContent = document.getElementById('category-menu-list');
+    let menuTrigger;
+
+    function sectionLink(label, hash) {
+      const anchor = element('a', label);
+      anchor.href = hash;
+      anchor.addEventListener('click', event => {
+        event.preventDefault();
+        menu.hidePopover();
+        location.hash = hash;
+        showPage();
+        const destination = document.getElementById(hash.slice(1));
+        if (!destination) {
+          document.getElementById('source-panel').scrollIntoView();
+          return;
+        }
+        if (destination.tagName === 'DETAILS') destination.open = true;
+        destination.scrollIntoView();
+      });
+      return anchor;
+    }
+
+    function menuList(links) {
+      const ul = element('ul');
+      for (const anchor of links) {
+        const li = element('li');
+        li.append(anchor);
+        ul.append(li);
+      }
+      return ul;
+    }
+
+    function fillMenu(category) {
+      const group = sourceGroups.get('#' + category);
+      if (group && newsroomState) {
+        for (const [name, source] of Object.entries(newsroomState.sources)) {
+          if (group !== 'all' && source.group !== group) continue;
+          const items = source.items || [];
+          menuContent.append(element('h3', name));
+          if (source.error) menuContent.append(element('p', '확인 실패 · ' + source.error, 'failure'));
+          if (items.length) menuContent.append(menuList(items.map(item => link(item.title, item.url))));
+          if (!items.length && !source.error) menuContent.append(element('p', '보관된 목록이 없습니다.', 'empty'));
+        }
+      } else {
+        let links = [];
+        if (category === 'features' && typeof planningJobs !== 'undefined') {
+          links = planningJobs.filter(job => job.article).map(job => sectionLink(job.article.title, '#planning-' + job.id));
+        } else if (category === 'drafts-heading') {
+          links = (currentDrafts || []).map(draft => sectionLink(draft.title, '#draft-' + draft.id));
+        } else if (category === 'new-heading') {
+          links = (newsroomState?.newItems || []).map(item => link(item.title, item.url));
+        }
+        menuContent.append(links.length ? menuList(links) : element('p', '표시할 항목이 없습니다.', 'empty'));
+      }
+    }
+
+    function positionMenu() {
+      if (!menuTrigger || !menu.matches(':popover-open')) return;
+      const bounds = menuTrigger.getBoundingClientRect();
+      const width = menu.offsetWidth;
+      const availableBelow = innerHeight - bounds.bottom - 18;
+      const moveAbove = availableBelow < 145 && bounds.top > availableBelow;
+      const height = Math.min(420, Math.max(70, moveAbove ? bounds.top - 18 : availableBelow));
+      menu.style.setProperty('--menu-height', height + 'px');
+      menu.style.setProperty('--menu-x', Math.max(12, Math.min(bounds.left, innerWidth - width - 12)) + 'px');
+      menu.style.setProperty('--menu-y', (moveAbove ? bounds.top - 8 - menu.offsetHeight : bounds.bottom + 8) + 'px');
+    }
+
+    for (const button of document.querySelectorAll('[data-category]')) {
+      button.addEventListener('click', () => {
+        if (menu.matches(':popover-open') && menuTrigger === button) {
+          menu.hidePopover();
+          return;
+        }
+        menuTrigger?.setAttribute('aria-expanded', 'false');
+        menuTrigger = button;
+        button.setAttribute('aria-expanded', 'true');
+        document.getElementById('category-menu-title').textContent = button.textContent;
+        menuContent.replaceChildren();
+        fillMenu(button.dataset.category);
+        const allLink = sectionLink('전체 목록 보기 →', '#' + button.dataset.category);
+        allLink.className = 'menu-all';
+        allLink.id = 'category-menu-all';
+        document.getElementById(allLink.id).replaceWith(allLink);
+        if (!menu.matches(':popover-open')) menu.showPopover({source:button});
+        menu.scrollTop = 0;
+        positionMenu();
+      });
+    }
+    menu.addEventListener('toggle', () => {
+      if (!menu.matches(':popover-open')) menuTrigger?.setAttribute('aria-expanded', 'false');
+    });
+    window.addEventListener('resize', positionMenu);
+    window.addEventListener('scroll', positionMenu);
+
+    refresh();
+    refreshDrafts();
+    setInterval(refresh, 15000);
+    setInterval(refreshDrafts, 5000);
+  </script>
+</body>
+</html>

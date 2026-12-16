@@ -1,0 +1,268 @@
+{
+  "title": "삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대",
+  "url": "https://newcrystal.gltr-ous.us/articles/samsung-modexus.html",
+  "cards": [
+    {
+      "background": "#0c1525",
+      "image": "seed-1.png",
+      "layers": [
+        {
+          "id": "category",
+          "text": "동네일보 | 기획기사",
+          "x": 76,
+          "y": 60,
+          "w": 920,
+          "size": 32,
+          "weight": 700,
+          "color": "#a5edfb",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "title",
+          "text": "삼성전자,\n모덱서스\n약 19조 원 인수",
+          "x": 97,
+          "y": 155,
+          "w": 930,
+          "size": 91,
+          "weight": 700,
+          "color": "#caf5ff",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "body",
+          "text": "모덱서스 인수 계약",
+          "x": 76,
+          "y": 499,
+          "w": 930,
+          "size": 42,
+          "weight": 400,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1262,
+          "w": 350,
+          "size": 28,
+          "weight": 700,
+          "color": "#c9edf5",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        }
+      ]
+    },
+    {
+      "background": "#0c1525",
+      "image": "seed-2.png",
+      "layers": [
+        {
+          "id": "category",
+          "text": "01 | 거래 규모",
+          "x": 76,
+          "y": 60,
+          "w": 920,
+          "size": 32,
+          "weight": 700,
+          "color": "#a5edfb",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "title",
+          "text": "144억\n6000만 달러",
+          "x": 76,
+          "y": 141,
+          "w": 930,
+          "size": 96,
+          "weight": 700,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "body",
+          "text": "공시에 적힌 예정 인수가액.\n삼성전자는 미국 자회사를 통해\n모덱서스 지분 100%를\n인수하기로 했다.",
+          "x": 76,
+          "y": 443,
+          "w": 930,
+          "size": 42,
+          "weight": 400,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1262,
+          "w": 350,
+          "size": 28,
+          "weight": 700,
+          "color": "#c9edf5",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        }
+      ]
+    },
+    {
+      "background": "#0c1525",
+      "image": "seed-3.png",
+      "layers": [
+        {
+          "id": "category",
+          "text": "02 | 사업 전략",
+          "x": 76,
+          "y": 60,
+          "w": 920,
+          "size": 32,
+          "weight": 700,
+          "color": "#a5edfb",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "title",
+          "text": "북미 데이터센터\n냉각 시장으로",
+          "x": 76,
+          "y": 141,
+          "w": 930,
+          "size": 70,
+          "weight": 700,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "body",
+          "text": "삼성전자는 모덱서스의\n냉각 기술과 북미 고객망을\n유럽 플랙트그룹에 더할 계획이다.",
+          "x": 76,
+          "y": 401,
+          "w": 930,
+          "size": 42,
+          "weight": 400,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1262,
+          "w": 350,
+          "size": 28,
+          "weight": 700,
+          "color": "#c9edf5",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        }
+      ]
+    },
+    {
+      "background": "#0c1525",
+      "image": "seed-4.png",
+      "layers": [
+        {
+          "id": "category",
+          "text": "03 | 남은 절차",
+          "x": 76,
+          "y": 60,
+          "w": 920,
+          "size": 32,
+          "weight": 700,
+          "color": "#a5edfb",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "title",
+          "text": "종결 목표\n2027년 3분기",
+          "x": 76,
+          "y": 141,
+          "w": 930,
+          "size": 85,
+          "weight": 700,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "body",
+          "text": "공시 기준 목표다.\n모덱서스 주주 승인과 각국의\n기업결합 승인 등이 남아 있다.",
+          "x": 76,
+          "y": 411,
+          "w": 930,
+          "size": 42,
+          "weight": 400,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "source",
+          "text": "기사 원문\n삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대\nhttps://newcrystal.gltr-ous.us/articles/samsung-modexus.html",
+          "x": 76,
+          "y": 1076,
+          "w": 932,
+          "size": 25,
+          "weight": 400,
+          "color": "#f2f6fc",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        },
+        {
+          "id": "credit",
+          "text": "AI 삽화",
+          "x": 76,
+          "y": 1262,
+          "w": 350,
+          "size": 28,
+          "weight": 700,
+          "color": "#c9edf5",
+          "align": "left",
+          "kind": "text",
+          "font": "paper",
+          "h": 0
+        }
+      ]
+    }
+  ]
+}

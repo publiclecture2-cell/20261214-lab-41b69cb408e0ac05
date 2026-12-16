@@ -1,0 +1,12 @@
+@font-face{font-family:CardGothic;src:url('/fonts/PyeojinGothic-Regular.woff2');font-weight:400}
+@font-face{font-family:CardGothic;src:url('/fonts/PyeojinGothic-Bold.woff2');font-weight:700}
+:root{color-scheme:dark;background:#0b111b;color:#f2f6fb;font:1rem/1.55 CardGothic,system-ui,sans-serif;--line:#405269;--accent:#a5edfb}
+*{box-sizing:border-box} body{width:min(100% - 2rem,72rem);margin:1rem auto 3rem}
+a{color:var(--accent)}header{border-bottom:1px solid var(--line);margin-bottom:1rem}header a{margin-right:1rem} h1{margin:.45rem 0}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem}
+section{min-width:0} canvas{display:block;width:min(100%,29rem);height:auto;margin:.6rem auto;touch-action:none;border:1px solid var(--line)}
+button,input,textarea,select{font:inherit;background:#172435;color:inherit;border:1px solid var(--line);border-radius:.3rem;padding:.4rem .55rem}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.primary{color:#0b1825;background:var(--accent)}
+.bar,nav{display:flex;flex-wrap:wrap;align-items:end;gap:.4rem;margin:.6rem 0} label{display:grid;gap:.15rem;min-width:0}label input,select,textarea{width:100%;min-width:0}textarea{resize:vertical}input[type=color]{height:2.3rem}
+fieldset{margin:0;padding:.7rem;border:1px solid var(--line);min-width:0} .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.6rem 0}h2{font-size:1.12rem;margin:.7rem 0}.help{color:#bac9dc;font-size:.86rem} #status{color:var(--accent)}
+@media(max-width:700px){main{grid-template-columns:1fr}}

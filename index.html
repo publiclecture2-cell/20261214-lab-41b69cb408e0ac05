@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동네일보</title>
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-title" content="동네일보">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/dongne-180.png">
 <style>
 @font-face{font-family:PyeojinGothic;src:url("fonts/PyeojinGothic-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:PyeojinGothic;src:url("fonts/PyeojinGothic-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -15,7 +19,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .wrap{width:min(90rem,calc(100% - 6rem));margin-inline:auto}
 header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0;border-bottom:1px solid var(--line)}
 .brand{font-size:1.65rem;font-weight:700;color:var(--ink);text-decoration:none;line-height:1}
-nav a{font-size:.92rem;color:var(--ink)}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap} .editor-link{color:var(--accent)} nav a{font-size:.92rem;color:var(--ink)}
 main{padding:2rem 0 3rem}
 .hero-copy{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:.5rem clamp(1rem,4vw,4rem);padding:1rem 0 1.6rem}
 .category{grid-column:1/-1;color:var(--accent);font-weight:700;font-size:.9rem;margin:0}
@@ -39,18 +43,18 @@ footer{font-size:.86rem;border-top:1px solid var(--line);padding:1rem 0 2rem;col
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="index.html">동네일보</a><nav aria-label="주 메뉴"><a href="index.html#features">기획기사</a></nav></header>
+<header class="wrap"><a class="brand" href="index.html">동네일보</a><nav aria-label="주 메뉴"><a href="index.html#features">기획기사</a> <a class="editor-link" href="/admin" aria-label="관리자">관리자</a></nav></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="featured">
   <div class="hero-copy">
     <p class="category">대표 기획기사</p>
-    <h1 id="featured">삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대</h1>
-    <p class="hero-lead">삼성전자가 12월 9일 미국 완전 자회사 삼성전자아메리카(SEA)를 통해 데이터센터 냉각·공조업체 모덱서스 솔루션즈의 지분 100%를 인수하는 합병계약을 체결했다고 공시했다.</p>
+    <h1 id="featured" data-field="title">삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대</h1>
+    <p class="hero-lead" data-field="lead">삼성전자가 12월 9일 미국 완전 자회사 삼성전자아메리카(SEA)를 통해 데이터센터 냉각·공조업체 모덱서스 솔루션즈의 지분 100%를 인수하는 합병계약을 체결했다고 공시했다.</p>
     <a class="button" href="articles/samsung-modexus.html">기획기사 읽기 →</a>
   </div>
   <figure><img src="images/data-center.webp" alt="서버 랙 위로 냉각 배관이 이어지는 데이터센터 내부 삽화"><figcaption>데이터센터 냉각 설비를 그린 AI 생성 이미지</figcaption></figure>
 </section>
-<section class="index-list" id="features"><h2>기획기사</h2><ul><li><a href="articles/samsung-modexus.html">삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대</a></li></ul></section>
+<section class="index-list" id="features"><h2>기획기사</h2><ul><li><a href="articles/samsung-modexus.html" data-field="title">삼성전자, 모덱서스 144억6000만 달러 인수 계약…북미 AI 데이터센터 냉각 사업 확대</a></li></ul></section>
 </main>
 <footer class="wrap">동네일보</footer>
 </body>
